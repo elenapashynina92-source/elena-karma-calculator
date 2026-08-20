@@ -139,8 +139,7 @@ yearEnergy+=parseInt(year[i]);
 
 yearEnergy=reduce22(yearEnergy);
 
-let a=Math.abs(day-month);
-
+ let a=reduce22(Math.abs(day-month));
 let b=Math.abs(day-yearEnergy);
 
 let c=Math.abs(a-b);
