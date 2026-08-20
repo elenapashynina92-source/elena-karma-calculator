@@ -76,12 +76,11 @@ text-align:left;
 
 <input
 id="date"
-placeholder="18.01.1983">
+placeholder="18.01.1983"
+>
 
 <button onclick="calc()">
-
 Рассчитать
-
 </button>
 
 <div id="result"></div>
@@ -90,30 +89,36 @@ placeholder="18.01.1983">
 
 <script>
 
+/*
+Главное правило системы:
+
+1–22 → оставляем как есть
+23 и больше → уменьшаем на 22
+0 → превращаем в 22
+*/
+
 function reduce22(n){
 
-  while(n>22){
+while(n > 22){
+n -= 22;
+}
 
-    n-=22;
+if(n === 0){
+n = 22;
+}
 
-  }
-
-  if(n===0){
-    n=22;
-  }
-
-  return n;
+return n;
 
 }
-}
+
 
 function calc(){
 
-const text=document.getElementById("date").value;
+const text = document.getElementById("date").value;
 
-const p=text.split(".");
+const p = text.split(".");
 
-if(p.length!==3){
+if(p.length !== 3){
 
 alert("Введите дату так: 18.01.1983");
 
@@ -121,34 +126,62 @@ return;
 
 }
 
-let day=parseInt(p[0]);
 
-let month=parseInt(p[1]);
+let day = parseInt(p[0]);
 
-let year=p[2];
+let month = parseInt(p[1]);
 
-day=reduce22(day);
+let year = p[2];
 
-let yearEnergy=0;
 
-for(let i=0;i<year.length;i++){
+// Личное число
+day = reduce22(day);
 
-yearEnergy+=parseInt(year[i]);
+
+// Энергия года
+let yearEnergy = 0;
+
+for(let i = 0; i < year.length; i++){
+
+yearEnergy += parseInt(year[i]);
 
 }
 
-yearEnergy=reduce22(yearEnergy);
+yearEnergy = reduce22(yearEnergy);
 
- let a=reduce22(Math.abs(day-month));
-let b=Math.abs(day-yearEnergy);
 
-let c=Math.abs(a-b);
+// 1 энергия
+let a = reduce22(
+Math.abs(day - month)
+);
 
-let d=Math.abs(month-yearEnergy);
 
-let total=reduce22(a+b+c+d);
+// 2 энергия
+let b = reduce22(
+Math.abs(day - yearEnergy)
+);
 
-document.getElementById("result").innerHTML=`
+
+// 3 энергия
+let c = reduce22(
+Math.abs(a - b)
+);
+
+
+// 4 энергия
+let d = reduce22(
+Math.abs(month - yearEnergy)
+);
+
+
+// Итоговая энергия
+let total = reduce22(
+a + b + c + d
+);
+
+
+// Вывод результата
+document.getElementById("result").innerHTML = `
 
 Личное число: <b>${day}</b><br>
 
